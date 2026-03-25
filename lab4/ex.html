@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Simple Registration Form</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #74ebd5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.form-box {
+    background: white;
+    padding: 25px;
+    width: 300px;
+    border-radius: 10px;
+}
+
+h2 {
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: blue;
+    color: white;
+    border: none;
+}
+
+.error {
+    color: red;
+    font-size: 12px;
+}
+
+.success {
+    color: green;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-box">
+
+<h2>Register</h2>
+
+<form id="form">
+
+<input type="text" id="name" placeholder="Name">
+<div id="nameErr" class="error"></div>
+
+<input type="password" id="password" placeholder="Password">
+<div id="passErr" class="error"></div>
+
+<input type="email" id="email" placeholder="Email">
+<div id="emailErr" class="error"></div>
+
+<input type="text" id="phone" placeholder="Phone">
+<div id="phoneErr" class="error"></div>
+
+<label>
+<input type="checkbox" id="show"> Show Password
+</label>
+
+<button type="submit">Register</button>
+
+<div id="success" class="success"></div>
+
+</form>
+
+</div>
+
+<script>
+
+// Show password
+document.getElementById("show").addEventListener("change", function () {
+    let pass = document.getElementById("password");
+    pass.type = this.checked ? "text" : "password";
+});
+
+// Form validation
+document.getElementById("form").addEventListener("submit", function (e) {
+
+    e.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let pass = document.getElementById("password").value;
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+
+    let valid = true;
+
+    // Clear errors
+    document.querySelectorAll(".error").forEach(e => e.textContent = "");
+    document.getElementById("success").textContent = "";
+
+    // Name
+    if (name.length < 6) {
+        document.getElementById("nameErr").textContent = "Min 6 letters";
+        valid = false;
+    }
+
+    // Password
+    if (pass.length < 6) {
+        document.getElementById("passErr").textContent = "Min 6 characters";
+        valid = false;
+    }
+
+    // Email
+    if (!email.includes("@")) {
+        document.getElementById("emailErr").textContent = "Invalid email";
+        valid = false;
+    }
+
+    // Phone
+    if (phone.length !== 10 || isNaN(phone)) {
+        document.getElementById("phoneErr").textContent = "10 digits only";
+        valid = false;
+    }
+
+    // Success
+    if (valid) {
+        document.getElementById("success").textContent = "Registered Successfully!";
+        this.reset();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

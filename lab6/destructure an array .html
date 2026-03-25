@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Destructuring with an Array</title>
+</head>
+<body>
+
+    <div class="card">
+        <div class="card-header">Destructuring an Array</div>
+        <div class="card-body" id="output"></div>
+    </div>
+
+    <script>
+        const numbers = [10, 20, 30, 40, 50];
+
+    
+        const [first, , third, , fifth] = numbers;
+
+        const outputDiv = document.getElementById('output');
+
+        outputDiv.innerHTML = `
+            <div class="value">First: ${first}</div>
+            <div class="value">Third: ${third}</div>
+            <div class="value">Fifth: ${fifth}</div>
+        `;
+    </script>
+
+</body>
+</html>
+
+0

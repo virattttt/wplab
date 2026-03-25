@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+<head>
+    <style>
+        body{
+            font-family: 'Segoe UI';
+            background-color:#f4f7f6;
+            padding:40px;
+        }
+
+        .card{
+            background: white;
+            max-width: 400px;
+            margin:auto;
+            border-radius: 10px;
+            padding:20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .card-header{
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: capitalize;
+        }
+
+        .label{
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .value{
+            margin-left: 10px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <div class="card-header">User Profile</div>
+        <div class="card-body" id="output"></div>
+    </div>
+
+<script>
+const user = {
+    fullName: "Ramu",
+    role: "Developer",
+    loc: "Ammanagurthi",
+    experience: "1 year"
+};
+
+const { fullName, role, loc, experience } = user;
+
+const outputDiv = document.getElementById('output');
+
+outputDiv.innerHTML = `
+    <div class="label">Name:</div>
+    <div class="value">${fullName}</div>
+
+    <div class="label">Role:</div>
+    <div class="value">${role}</div>
+
+    <div class="label">Location:</div>
+    <div class="value">${loc}</div>
+
+    <div class="label">Experience:</div>
+    <div class="value">${experience}</div>
+`;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Popup Boxes in JavaScript</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        h3 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 10px;
+            font-size: 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:nth-child(2) {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        button:nth-child(3) {
+            background-color: #f44336;
+            color: white;
+        }
+
+        button:nth-child(4) {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+<h3>JavaScript Popup Boxes</h3>
+
+<button onclick="showAlert()">Alert Box</button>
+<button onclick="showConfirm()">Confirm Box</button>
+<button onclick="showPrompt()">Prompt Box</button>
+
+<script>
+    function showAlert() {
+        alert("Welcome to JavaScript!");
+    }
+
+    function showConfirm() {
+        if (confirm("Are you sure you want to delete?")) {
+            alert("Deleted successfully");
+        } else {
+            alert("Delete cancelled");
+        }
+    }
+
+    function showPrompt() {
+        var name = prompt("Enter your name:");
+        if (name !== null && name !== "") {
+            alert("Hello MR DEVELOPER  " + name);
+        } else {
+            alert("No name entered");
+        }
+    }
+</script>
+
+</body>
+</html>

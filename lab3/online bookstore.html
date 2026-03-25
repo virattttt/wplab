@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Catalogue</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        /* Header */
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header img {
+            width: 60px;
+            height: 60px;
+            margin-right: 15px;
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        /* Table */
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th, td {
+            border: 1px solid #999;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #34495e;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        button {
+            padding: 6px 12px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background-color: darkgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header with Logo -->
+    <div class="header">
+        <img src="logo.png" alt="Website Logo">
+        <h1>My Book Store</h1>
+    </div>
+
+    <!-- Catalogue Table -->
+    <table>
+
+        <tr>
+            <th>Book Name</th>
+            <th>Author</th>
+            <th>Publisher</th>
+            <th>Price (₹)</th>
+            <th>Add to Cart</th>
+        </tr>
+
+        <tr>
+            <td>Web Programming</td>
+            <td>John Smith</td>
+            <td>Tech Press</td>
+            <td>450</td>
+            <td><button>Add</button></td>
+        </tr>
+
+        <tr>
+            <td>Java Programming</td>
+            <td>Robert Lee</td>
+            <td>Code Books</td>
+            <td>550</td>
+            <td><button>Add</button></td>
+        </tr>
+
+        <tr>
+            <td>Data Structures</td>
+            <td>Anita Kumar</td>
+            <td>LearnWell</td>
+            <td>600</td>
+            <td><button>Add</button></td>
+        </tr>
+
+        <tr>
+            <td>Database Systems</td>
+            <td>Rahul Verma</td>
+            <td>InfoTech</td>
+            <td>500</td>
+            <td><button>Add</button></td>
+        </tr>
+
+    </table>
+
+</body>
+</html>

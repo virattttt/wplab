@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Store Catalog</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { padding: 10px; text-align: left; border: 1px solid #ccc; }
+        th { background-color: #f2f2f2; }
+        .book-link { cursor: pointer; color: blue; text-decoration: underline; }
+        .description { 
+            border: 1px solid #ccc; 
+            padding: 15px; 
+            margin-top: 20px; 
+            display: none; 
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+<h1>CATALOG PAGE</h1>
+
+<table>
+    <tr>
+        <th colspan="5">BOOK STORE</th>
+    </tr>
+    <tr>
+        <th>BOOK NAME</th>
+        <th>FRONT PAGE</th>
+        <th>DETAILS</th>
+        <th>COST</th>
+        <th>CART</th>
+    </tr>
+
+    <tr>
+        <td><span class="book-link" onclick="showDescription('java')">JAVA</span></td>
+        <td><img src="java.jpg" alt="Java Book" width="80"></td>
+        <td>Author: James Gosling<br>Pages: 550<br>Edition: 5th</td>
+        <td>Rs. 500</td>
+        <td><button>Add to Cart</button></td>
+    </tr>
+
+    <tr>
+        <td><span class="book-link" onclick="showDescription('c')">C</span></td>
+        <td><img src="c.jpg" alt="C Book" width="80"></td>
+        <td>Author: Dennis Ritchie<br>Pages: 450</td>
+        <td>Rs. 400</td>
+        <td><button>Add to Cart</button></td>
+    </tr>
+
+    <tr>
+        <td><span class="book-link" onclick="showDescription('cpp')">C++</span></td>
+        <td><img src="cpp.jpg" alt="C++ Book" width="80"></td>
+        <td>Pages: 500</td>
+        <td>Rs. 300</td>
+        <td><button>Add to Cart</button></td>
+    </tr>
+</table>
+
+
+<div id="description" class="description"></div>
+
+<script>
+
+    const descriptions = {
+        java: `<h2>JAVA</h2>
+               <p>Java is a high-level, object-oriented programming language used in web apps, mobile apps, and enterprise software.</p>
+               <ul>
+                 <li>Author: James Gosling</li>
+                 <li>Pages: 550</li>
+                 <li>Edition: 5th</li>
+               </ul>`,
+        c: `<h2>C</h2>
+            <p>C is a procedural programming language used in system programming, operating systems, and embedded systems.</p>
+            <ul>
+              <li>Author: Dennis Ritchie</li>
+              <li>Pages: 450</li>
+            </ul>`,
+        cpp: `<h2>C++</h2>
+              <p>C++ is an extension of C that supports object-oriented programming and is used in game development and high-performance apps.</p>
+              <ul>
+                <li>Author: Bjarne Stroustrup</li>
+                <li>Pages: 500</li>
+              </ul>`
+    };
+
+  
+    function showDescription(book) {
+        const descDiv = document.getElementById('description');
+        descDiv.innerHTML = descriptions[book]; 
+        descDiv.style.display = 'block';          
+        descDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
